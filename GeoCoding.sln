@@ -5,19 +5,50 @@ VisualStudioVersion = 17.10.35013.160
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GeoCoding", "GeoCoding\GeoCoding.csproj", "{9D507F83-B119-47BF-B723-624E1E2E26DD}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GeoCoding.Tests", "tests\GeoCoding.Tests\GeoCoding.Tests.csproj", "{807D3DF5-0C07-41D9-8A06-566779EA225E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
 		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{9D507F83-B119-47BF-B723-624E1E2E26DD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{9D507F83-B119-47BF-B723-624E1E2E26DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9D507F83-B119-47BF-B723-624E1E2E26DD}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{9D507F83-B119-47BF-B723-624E1E2E26DD}.Debug|x64.Build.0 = Debug|Any CPU
+		{9D507F83-B119-47BF-B723-624E1E2E26DD}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{9D507F83-B119-47BF-B723-624E1E2E26DD}.Debug|x86.Build.0 = Debug|Any CPU
 		{9D507F83-B119-47BF-B723-624E1E2E26DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9D507F83-B119-47BF-B723-624E1E2E26DD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9D507F83-B119-47BF-B723-624E1E2E26DD}.Release|x64.ActiveCfg = Release|Any CPU
+		{9D507F83-B119-47BF-B723-624E1E2E26DD}.Release|x64.Build.0 = Release|Any CPU
+		{9D507F83-B119-47BF-B723-624E1E2E26DD}.Release|x86.ActiveCfg = Release|Any CPU
+		{9D507F83-B119-47BF-B723-624E1E2E26DD}.Release|x86.Build.0 = Release|Any CPU
+		{807D3DF5-0C07-41D9-8A06-566779EA225E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{807D3DF5-0C07-41D9-8A06-566779EA225E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{807D3DF5-0C07-41D9-8A06-566779EA225E}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{807D3DF5-0C07-41D9-8A06-566779EA225E}.Debug|x64.Build.0 = Debug|Any CPU
+		{807D3DF5-0C07-41D9-8A06-566779EA225E}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{807D3DF5-0C07-41D9-8A06-566779EA225E}.Debug|x86.Build.0 = Debug|Any CPU
+		{807D3DF5-0C07-41D9-8A06-566779EA225E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{807D3DF5-0C07-41D9-8A06-566779EA225E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{807D3DF5-0C07-41D9-8A06-566779EA225E}.Release|x64.ActiveCfg = Release|Any CPU
+		{807D3DF5-0C07-41D9-8A06-566779EA225E}.Release|x64.Build.0 = Release|Any CPU
+		{807D3DF5-0C07-41D9-8A06-566779EA225E}.Release|x86.ActiveCfg = Release|Any CPU
+		{807D3DF5-0C07-41D9-8A06-566779EA225E}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{807D3DF5-0C07-41D9-8A06-566779EA225E} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {21EB5A81-E8D3-4500-9D87-1D07E667AFAB}

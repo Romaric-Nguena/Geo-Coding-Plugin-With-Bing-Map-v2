@@ -1,69 +1,48 @@
-﻿using System;
-using System.Net.Http;
-using System.Threading.Tasks;
-using Newtonsoft.Json.Linq;
+namespace GeoCoding;
 
-namespace GeoCoding
+internal static class Program
 {
-    class Program
+    private static Task<int> Main() => RunAsync(
+        Environment.GetEnvironmentVariable("BING_MAPS_API_KEY"), Console.In, Console.Out, Console.Error);
+
+    internal static async Task<int> RunAsync(string? apiKey, TextReader input, TextWriter output,
+        TextWriter error, Func<string, BingMapsGeocoder>? createGeocoder = null)
     {
-        // Replace this with your Bing Maps API key
-        private const string BingMapsApiKey = "AqYzGoLfTyr9d51Bbl5tCexU6UHg4J88320qccuYCFSSLVvuIvs_sr1MuN1OX4Ys";
-
-        static async Task Main(string[] args)
+        if (string.IsNullOrWhiteSpace(apiKey))
         {
-            Console.WriteLine("Enter the address:");
-            string address = Console.ReadLine();
-
-            var coordinates = await GetCoordinatesAsync(address);
-
-            if (coordinates != null)
-            {
-                Console.WriteLine("");
-                Console.WriteLine("Geo Coding Results: ");
-                Console.WriteLine("----------------------------------------------------------------------------");
-                Console.WriteLine($"Latitude: {coordinates.Value.Latitude}");
-                Console.WriteLine($"Longitude: {coordinates.Value.Longitude}");
-            }
-            else
-            {
-                Console.WriteLine("Unable to geocode the address.");
-            }
+            await error.WriteLineAsync("Set BING_MAPS_API_KEY using a protected environment configuration.");
+            return 1;
         }
 
-        private static async Task<(double Latitude, double Longitude)?> GetCoordinatesAsync(string address)
+        await output.WriteLineAsync("Enter the address:");
+        var address = await input.ReadLineAsync();
+        if (string.IsNullOrWhiteSpace(address) || address.Length > BingMapsGeocoder.MaxAddressLength)
         {
-            using (HttpClient client = new HttpClient())
+            await error.WriteLineAsync($"Enter a non-empty address of at most {BingMapsGeocoder.MaxAddressLength} characters.");
+            return 2;
+        }
+
+        try
+        {
+            using var geocoder = createGeocoder?.Invoke(apiKey) ?? new BingMapsGeocoder(apiKey);
+            var coordinates = await geocoder.GetCoordinatesAsync(address.Trim());
+            if (coordinates is null)
             {
-                string requestUri = $"http://dev.virtualearth.net/REST/v1/Locations?q={Uri.EscapeDataString(address)}&key={BingMapsApiKey}";
-                HttpResponseMessage response = await client.GetAsync(requestUri);
-
-                if (response.IsSuccessStatusCode)
-                {
-                    string responseBody = await response.Content.ReadAsStringAsync();
-                    var json = JObject.Parse(responseBody);
-                    var resourceSets = json["resourceSets"] as JArray;
-
-                    if (resourceSets != null && resourceSets.Count > 0)
-                    {
-                        var resources = resourceSets[0]["resources"] as JArray;
-
-                        if (resources != null && resources.Count > 0)
-                        {
-                            var point = resources[0]["point"]["coordinates"] as JArray;
-
-                            if (point != null)
-                            {
-                                double latitude = (double)point[0];
-                                double longitude = (double)point[1];
-                                return (latitude, longitude);
-                            }
-                        }
-                    }
-                }
+                await error.WriteLineAsync("No valid coordinates were returned. Check the address and service access.");
+                return 3;
             }
 
-            return null;
+            await output.WriteLineAsync("Geo Coding Results:");
+            await output.WriteLineAsync($"Latitude: {coordinates.Latitude}");
+            await output.WriteLineAsync($"Longitude: {coordinates.Longitude}");
+            return 0;
+        }
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException
+            or System.Text.Json.JsonException or InvalidDataException)
+        {
+            // HTTP/JSON exceptions may contain a request URL, response body, or API key.
+            await error.WriteLineAsync("Geocoding request failed or timed out. No credentials or response body are logged.");
+            return 3;
         }
     }
 }
